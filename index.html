@@ -3,11 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Ugly Sweater 2000: the Xmas Meme Edition</title>
+    <meta
+      name="description"
+      content="A Y2K ugly Christmas sweater generator. Knitted stitch-pixel sweaters covered in sloppy Christmas versions of the memes of 2000 to 2020, with pom-poms, jingle bells, tinsel, googly eyes and blinking lights. Press space for another one."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Ugly Sweater 2000: the Xmas Meme Edition" />
+    <meta
+      property="og:description"
+      content="Knit an ugly Christmas sweater covered in Christmas-ified internet memes, Y2K style. Made for day 2 of Advent of AI Slop."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -16,7 +22,107 @@
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. -->
-    <advent-badge day="1"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="2"></advent-badge>
+    <canvas id="trail" aria-hidden="true"></canvas>
+
+    <header class="top">
+      <h1 class="wordart" aria-label="Ugly Sweater 2000">
+        <span class="w1">Ugly</span> <span class="w2">Sweater</span> <span class="w3">2000</span><sup>TM</sup>
+      </h1>
+      <p class="tagline">*~* the Xmas MEME edition *~* now with 300% more pom-poms *~*</p>
+    </header>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>
+          *** WELCOME 2 MY HOMEPAGE *** KNIT YOUR OWN UGLY SWEATER *** PRESS SPACEBAR 4 A NEW ONE *** SUCH FESTIVE, VERY GIFT, WOW *** ALL
+          YOUR PRESENTS ARE BELONG TO US *** SIGN MY GUESTBOOK *** DEAL WITH IT ***
+        </span>
+        <span>
+          *** WELCOME 2 MY HOMEPAGE *** KNIT YOUR OWN UGLY SWEATER *** PRESS SPACEBAR 4 A NEW ONE *** SUCH FESTIVE, VERY GIFT, WOW *** ALL
+          YOUR PRESENTS ARE BELONG TO US *** SIGN MY GUESTBOOK *** DEAL WITH IT ***
+        </span>
+      </div>
+    </div>
+
+    <main class="layout">
+      <section class="win msn" aria-label="Sweater properties">
+        <div class="titlebar"><span class="ico">&#9733;</span><span class="ttl">Sweater Properties</span><span class="wb"><i>_</i><i>&#9633;</i><i class="x">x</i></span></div>
+        <div class="wbody">
+          <p class="buddy"><span class="dot"></span> <b>Item:</b> <span id="item">-</span></p>
+          <dl class="props">
+            <dt>Yarn colours</dt>
+            <dd><span id="swatches" class="swatches"></span><small id="palname"></small></dd>
+            <dt>Featuring</dt>
+            <dd id="meme">-</dd>
+            <dt>Stuck-on extras</dt>
+            <dd id="extras">-</dd>
+          </dl>
+          <div class="meterbox">
+            <div class="mlabel">Embarrassment Level: <b id="score">0</b>%</div>
+            <div class="meter" id="meter" aria-hidden="true"></div>
+            <div class="rating" id="rating">-</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="win main" aria-label="Sweater generator">
+        <div class="titlebar">
+          <span class="ico">&#10052;</span><span class="ttl">Sweater Factory 2000 - [<span id="fname">untitled.knit</span>]</span>
+          <span class="wb"><i>_</i><i>&#9633;</i><i class="x">x</i></span>
+        </div>
+        <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Yarn</span><span>Help</span></div>
+        <div class="toolbar">
+          <button class="aqua" id="gen" type="button">Knit Another! <kbd>space</kbd></button>
+          <button class="aqua pink" id="dl" type="button">Save .PNG</button>
+          <button class="aqua lime" id="lights" type="button" aria-pressed="true">Lights: ON</button>
+        </div>
+        <div class="stage">
+          <canvas id="sweater" width="1064" height="812" aria-label="A knitted ugly Christmas sweater" role="img"></canvas>
+        </div>
+        <div class="status">
+          <div class="prod"><h2 id="title">Loading yarn...</h2><span id="price" class="price"></span></div>
+          <p class="sub" id="subtitle"></p>
+        </div>
+      </section>
+
+      <section class="win amp" aria-label="Music player">
+        <div class="titlebar dark"><span class="ico">&#9835;</span><span class="ttl">XmasAmp 2.0</span><span class="wb"><i>_</i><i>&#9633;</i><i class="x">x</i></span></div>
+        <div class="wbody dark">
+          <div class="lcd">
+            <span id="lcd" class="time">00:00</span>
+            <canvas id="eq" width="120" height="34"></canvas>
+          </div>
+          <div class="ticker"><span id="ticker">1. Jingle Bells (8-bit MIDI).mid *** 128 kbps *** 44 kHz ***</span></div>
+          <div class="btns">
+            <button type="button" id="prev" title="Previous sweater" aria-label="Previous sweater">&#9664;&#9664;</button>
+            <button type="button" id="play" title="Play jingle" aria-label="Play or stop the jingle">&#9654;</button>
+            <button type="button" id="next" title="New sweater" aria-label="New sweater">&#9654;&#9654;</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="win misc" aria-label="Visitor counter">
+        <div class="titlebar"><span class="ico">&#9728;</span><span class="ttl">Guestbook.htm</span><span class="wb"><i>_</i><i>&#9633;</i><i class="x">x</i></span></div>
+        <div class="wbody center">
+          <p class="small">You are visitor number</p>
+          <div id="counter" class="counter" aria-label="visitor counter"></div>
+          <div class="blinkies" aria-hidden="true">
+            <b class="bl b1">XMAS RULEZ</b>
+            <b class="bl b2">POM-POM POWER</b>
+            <b class="bl b3">NO CSS WAS HARMED</b>
+            <b class="bl b4">DEAL WITH IT</b>
+            <b class="bl b5">MADE W/ NOTEPAD</b>
+            <b class="bl b6">I HEART COOKIEZ</b>
+          </div>
+          <p class="construction"><span>UNDER CONSTRUCTION</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Best viewed in Internet Explorer 6 at 800x600 &bull; 16-bit colour &bull; Flash required (just kidding)</p>
+      <p>&lt;&lt; prev | <b>Ugly Sweater Webring</b> | next &gt;&gt; &bull; &copy; 2000 - 2026 &bull; all memes lovingly misremembered, none were traced</p>
+    </footer>
   </body>
 </html>
